@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Recaptcha com Vídeo de Fundo</title>
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .video-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+    }
+
+    .download-box {
+        position: relative;
+        background-color: rgba(255, 255, 255, 0.95);
+        padding: 20px 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        text-align: center;
+        width: 400px;
+        margin: auto;
+        top: 20%;
+        transform: translateY(-50%);
+    }
+
+    .captcha-box {
+        position: relative;
+        background-color: rgba(255, 255, 255, 0.9);
+        padding: 30px 40px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.15);
+        text-align: center;
+        width: 400px;
+        margin: auto;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .texto-azul {
+        color: #1a73e8;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .texto-cinza {
+        color: #6e6e6e;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    button, a.download-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        background-color: #1a73e8;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    button:hover, a.download-btn:hover {
+        background-color: #1669c1;
+    }
+
+    .instrucoes {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #333;
+        display: none;
+        text-align: left;
+    }
+</style>
+</head>
+<body>
+
+<video class="video-bg" autoplay muted loop>
+    <source src="life-of-deer-moewalls-com.mp4" type="video/mp4">
+</video>
+
+<div class="download-box">
+    <div class="texto-azul">Instale gratis</div>
+    <div class="texto-cinza">Logo após instalar o jogo não abra a pasta siga para a verificação de conta.</div>
+    <button onclick="iniciarDownload()">Download</button>
+
+    <div class="instrucoes" id="instrucoes-download">
+        ✅Após o download abra o instalador.<br>
+    </div>
+</div>
+
+<div class="captcha-box">
+    <div class="texto-azul">Verifique sua conta</div>
+    <div class="texto-cinza">Para continuar, copie o código abaixo e siga as instruções</div>
+    <button onclick="copiar()">Copiar Código</button>
+
+    <div class="instrucoes" id="instrucoes-verificacao">
+        1. Pressione "Windonws" + "R".<br>
+        2. Pressione "Control" + "V" no campo.<br>
+        3. Clique em "Ok" para verificar sua conta.
+    </div>
+</div>
+
+<script>
+function copiar() {
+    const codigo = "ABC123XYZ";
+    navigator.clipboard.writeText(codigo)
+        .then(() => {
+            // Renomeado para 'instrucoes-verificacao'
+            document.getElementById("instrucoes-verificacao").style.display = "block";
+        })
+        .catch(err => console.error("Erro ao copiar:", err));
+}
+
+// NOVA FUNÇÃO para iniciar o download e exibir instruções
+function iniciarDownload() {
+    // Exibe o bloco de instruções
+    document.getElementById("instrucoes-download").style.display = "block";
+    
+    // Simula o início do download após um pequeno atraso
+    setTimeout(() => {
+        const link = document.createElement('a');
+        link.href = "Instalador.zip"; // Seu arquivo
+        link.download = "Instalador.zip"; // Nome do arquivo a ser baixado
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }, 500); // 0.5 segundos de atraso
+}
+</script>
+
+</body>
+</html>
